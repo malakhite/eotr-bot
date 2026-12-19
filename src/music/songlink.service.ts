@@ -29,7 +29,7 @@ export class SonglinkService implements IMusicSearchProvider {
 				})
 				.pipe(
 					catchError((error: AxiosError) => {
-						this.logger.error(error.response.data);
+						this.logger.error(error.response?.data);
 						throw error.message;
 					}),
 				),
@@ -41,10 +41,10 @@ export class SonglinkService implements IMusicSearchProvider {
 			if (curr.type === 'song') {
 				curr.platforms.forEach((platform) => {
 					acc[platform] = {
-						artist: curr.artistName,
+						artist: curr.artistName ?? '',
 						service_name: providerMap.get(platform),
 						thumbnail: curr.thumbnailUrl,
-						title: curr.title,
+						title: curr.title ?? '',
 						url: data.linksByPlatform[platform].url,
 					};
 				});

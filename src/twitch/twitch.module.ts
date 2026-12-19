@@ -9,16 +9,18 @@ import { RefreshingAuthProvider } from '@twurple/auth';
 import { TwitchController } from './twitch.controller';
 import { TwitchService } from './twitch.service';
 
+import type { Environment } from '../app/env.validation';
+
 @Module({
 	imports: [
 		TwurpleAuthModule.registerAsync({
 			isGlobal: true,
 			inject: [ConfigService],
-			useFactory(configService: ConfigService) {
+			useFactory(configService: ConfigService<Environment>) {
 				return {
 					type: 'refreshing',
-					clientId: configService.get('TWITCH_CLIENT_ID'),
-					clientSecret: configService.get('TWITCH_CLIENT_SECRET'),
+					clientId: configService.get('TWITCH_CLIENT_ID')!,
+					clientSecret: configService.get('TWITCH_CLIENT_SECRET')!,
 				};
 			},
 		}),
@@ -35,9 +37,9 @@ import { TwitchService } from './twitch.service';
 			useFactory(configService: ConfigService, apiClient: ApiClient) {
 				return {
 					apiClient,
-					secret: configService.get('TWITCH_EVENTSUB_SECRET'),
+					secret: configService.get('TWITCH_EVENTSUB_SECRET')!,
 					hostName: 'eb.scottabbey.com',
-					pathPrefix: configService.get('TWITCH_EVENTSUB_PATH'),
+					pathPrefix: configService.get('TWITCH_EVENTSUB_PATH')!,
 				};
 			},
 		}),

@@ -18,7 +18,7 @@ export interface IMusicSearchProvider {
 
 export type MusicResult = {
 	artist: string;
-	service_name: string;
+	service_name?: string;
 	thumbnail?: string;
 	title: string;
 	url: string;

@@ -5,11 +5,16 @@
 		"removeComments": true,
 		"emitDecoratorMetadata": true,
 		"experimentalDecorators": true,
-		"allowSyntheticDefaultImports": true,
 		"target": "ES2021",
 		"sourceMap": true,
 		"outDir": "./dist",
 		"incremental": true,
-		"skipLibCheck": true
+		"rootDir": "./src",
+		"skipLibCheck": true,
+		"types": [
+			"jest",
+			"multer",
+			"node"
+		]
 	}
 }

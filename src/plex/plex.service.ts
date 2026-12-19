@@ -43,21 +43,21 @@ export class PlexService {
 		}
 
 		const channel = this.discordClient.channels.cache.get(
-			this.configService.get('DISCORD_PLEX_CHANNEL'),
+			this.configService.get('DISCORD_PLEX_CHANNEL')!,
 		);
 
-		if (!channel.isTextBased()) {
+		if (!channel?.isTextBased()) {
 			this.logger.error('DISCORD_PLEX_CHANNEL is not a text channel.');
 			throw new InternalServerErrorException();
 		}
 
 		const embed = new EmbedBuilder().setTitle(
-			`New ${librarySectionTypeMap[payload.Metadata.librarySectionType] || payload.Metadata.librarySectionType} added`,
+			`New ${payload.Metadata && payload.Metadata?.librarySectionType in librarySectionTypeMap ? librarySectionTypeMap[payload.Metadata.librarySectionType as keyof typeof librarySectionTypeMap] : (payload.Metadata?.librarySectionType ?? 'media')} added`,
 		);
 
 		if (
-			payload.Metadata.librarySectionType === 'movie' ||
-			payload.Metadata.librarySectionType === 'show'
+			payload.Metadata?.librarySectionType === 'movie' ||
+			payload.Metadata?.librarySectionType === 'show'
 		) {
 			const query =
 				payload.Metadata.grandparentTitle ||
@@ -75,26 +75,30 @@ export class PlexService {
 			}
 		}
 
-		if (payload.Metadata.librarySectionType !== 'movie') {
-			if (payload.Metadata.grandparentTitle) {
+		if (payload.Metadata?.librarySectionType !== 'movie') {
+			if (payload.Metadata?.grandparentTitle) {
 				embed.addFields({
 					name:
-						grandparentMap[payload.Metadata.librarySectionType] ||
-						'Grandparent',
+						grandparentMap[
+							payload.Metadata.librarySectionType as keyof typeof grandparentMap
+						] || 'Grandparent',
 					value: payload.Metadata.grandparentTitle,
 				});
 			}
-			if (payload.Metadata.parentTitle) {
+			if (payload.Metadata?.parentTitle) {
 				embed.addFields({
-					name: parentMap[payload.Metadata.librarySectionType] || 'Parent',
-					value: payload.Metadata.parentTitle,
+					name:
+						parentMap[
+							payload.Metadata?.librarySectionType as keyof typeof parentMap
+						] || 'Parent',
+					value: payload.Metadata?.parentTitle,
 				});
 			}
 		}
 
 		embed.addFields({
 			name: 'Title',
-			value: payload.Metadata.title,
+			value: payload.Metadata!.title,
 		});
 
 		await (channel as TextChannel).send({ embeds: [embed] });

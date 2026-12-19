@@ -1,49 +1,49 @@
 class AccountDto {
-	id: number;
+	id!: number;
 	thumb?: string;
-	title: string;
+	title!: string;
 }
 
 class ServerDto {
-	title: string;
-	uuid: string;
+	title!: string;
+	uuid!: string;
 }
 
 class PlayerDto {
-	local: boolean;
-	publicAddress: string;
-	title: string;
-	uuid: string;
+	local!: boolean;
+	publicAddress!: string;
+	title!: string;
+	uuid!: string;
 }
 
 class Guid {
-	id: string;
+	id!: string;
 }
 
 class MetadataDto {
-	librarySectionType: string;
-	ratingKey: string;
-	key: string;
-	grandparentRatingKey: string;
-	guid: string;
-	librarySectionId: number;
-	type: string;
-	title: string;
-	grandparentKey: string;
-	parentKey: string;
-	grandparentTitle: string;
-	parentTitle: string;
-	summary: string;
-	index: number;
-	parentIndex: number;
-	thumb: string;
-	art: string;
-	parentThumb: string;
-	grandparentThumb: string;
-	grandparentArt: string;
-	addedAt: number;
-	updatedAt: number;
-	Guid: Guid[];
+	librarySectionType!: string;
+	ratingKey!: string;
+	key!: string;
+	grandparentRatingKey!: string;
+	guid!: string;
+	librarySectionId!: number;
+	type!: string;
+	title!: string;
+	grandparentKey!: string;
+	parentKey!: string;
+	grandparentTitle!: string;
+	parentTitle!: string;
+	summary!: string;
+	index!: number;
+	parentIndex!: number;
+	thumb!: string;
+	art!: string;
+	parentThumb!: string;
+	grandparentThumb!: string;
+	grandparentArt!: string;
+	addedAt!: number;
+	updatedAt!: number;
+	Guid!: Guid[];
 }
 
 export class PlexUpdateDto {
@@ -57,5 +57,5 @@ export class PlexUpdateDto {
 }
 
 export class PlexPayloadDto {
-	payload?: string;
+	payload!: string;
 }

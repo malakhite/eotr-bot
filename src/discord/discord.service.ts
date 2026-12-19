@@ -10,8 +10,6 @@ import {
 	Client,
 	EmbedBuilder,
 	GuildMemberRoleManager,
-	type InteractionResponse,
-	type Message,
 	Role,
 	RoleSelectMenuBuilder,
 	TextChannel,
@@ -74,7 +72,7 @@ export class DiscordService {
 
 		@Options()
 		{ url }: MusicDto,
-	): Promise<Message<boolean>> {
+	) {
 		await interaction.deferReply();
 
 		try {
@@ -117,7 +115,7 @@ export class DiscordService {
 
 		@Options()
 		{ count, sides }: RollDto,
-	): Promise<InteractionResponse<boolean>> {
+	) {
 		const { dice, total } = this.rollDice(count, sides);
 
 		this.logger.debug({ msg: 'Dice roll', dice, total });
@@ -156,9 +154,6 @@ export class DiscordService {
 	}
 
 	@RoleSelect('SELF_ASSIGN_ROLES')
-	/**
-	 * @type {import }
-	 */
 	public async onRoleSelect(
 		@Context()
 		[interaction]: RoleSelectContext,

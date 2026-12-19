@@ -8,6 +8,7 @@ import { Logger, LoggerErrorInterceptor } from 'nestjs-pino';
 import { AppModule } from './app/app.module';
 
 import type { NextFunction, Request, Response } from 'express';
+import type { Environment } from './app/env.validation';
 
 async function bootstrap() {
 	const app = await NestFactory.create<NestExpressApplication>(AppModule, {
@@ -16,7 +17,7 @@ async function bootstrap() {
 	});
 	app.disable('x-powered-by');
 
-	const configService = app.get(ConfigService);
+	const configService = app.get(ConfigService<Environment>);
 	app.useLogger(app.get(Logger));
 
 	const eventSubPath = configService.get('TWITCH_EVENTSUB_PATH');
